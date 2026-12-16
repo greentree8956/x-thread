@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x-thread"
+version = "0.1.0"
+description = "Fetch an X (Twitter) post and its whole author thread as clean text — no browser, no login, no API key."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Zheng He" }]
+requires-python = ">=3.10"
+keywords = ["twitter", "x", "thread", "cli", "llm", "agent"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.scripts]
+x-thread = "x_thread:main"
+
+[tool.setuptools]
+py-modules = ["x_thread"]

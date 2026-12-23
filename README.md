@@ -50,6 +50,27 @@ pip install x-thread        # once published
 python3 x_thread.py <status-url>
 ```
 
+## Running the tests
+
+The test suite is fully offline — no network, no fixtures on disk —
+and uses plain functions, so it runs with the dependency-free runner
+below (the same one CI uses) or under `pytest` if you have it:
+
+```bash
+python3 -c "
+import tests.test_x_thread as t
+for name in sorted(dir(t)):
+    if name.startswith('test_'):
+        getattr(t, name)(); print('PASS', name)
+"
+# or: python3 -m pytest tests/
+```
+
+It covers URL parsing (x/twitter, mirror and oembed forms), payload
+shaping (links, photo-only media filtering, quoted posts), candidate-ID
+extraction from page HTML, note-tweet and article full-text recovery,
+and the JSON diagnostics.
+
 ## Limitations
 
 - Public posts only. Protected, deleted, or age-gated posts are
